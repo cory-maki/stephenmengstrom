@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stephen M Engstrom, MD | Hip and Knee Surgeon | Nashville</title>
+<meta name="description" content="Stephen M Engstrom, MD, is a board-certified orthopedic surgeon treating hip and knee conditions in Brentwood and the Nashville area."/>
+<link rel="canonical" href="https://stephenmengstrom.netlify.app/"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Source+Sans+3:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/style.css"/>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const _sb=supabase.createClient('https://aowblircaymwuymcmllh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvd2JsaXJjYXltd3V5bWNtbGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzExMjcsImV4cCI6MjA2NzkwNzEyN30.qS7jxVwu83zEYMvxNo7C_2dtVrSZ6wYIFiNtoN69UkQ');
+  const _cid='Stephen Engstrom';
+  async function loadSBLinks(){
+    const[{data:soc},{data:news}]=await Promise.all([
+      _sb.from('social_media').select('*').eq('client_id',_cid),
+      _sb.from('news_links').select('*').eq('client_id',_cid)
+    ]);
+    const render=(ids,data)=>ids.forEach(id=>{
+      const el=document.getElementById(id);
+      if(!el||!data)return;
+      el.innerHTML='';
+      data.forEach(l=>{
+        const a=document.createElement('a');
+        a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.title=l.name;
+        a.innerHTML='<img src="'+l.icon+'" alt="'+l.name+'" style="width:30px;height:30px;border-radius:4px"/>';
+        el.appendChild(a);
+      });
+    });
+    render(['sml-soc-home'],soc);
+    render(['sml-news-home'],news);
+  }
+  document.addEventListener('DOMContentLoaded',loadSBLinks);
+})();
+</script>
+
+<!-- Open Graph -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Stephen M Engstrom, MD | Hip and Knee Surgeon | Nashville"/>
+<meta property="og:description" content="Stephen M Engstrom, MD, is a board-certified orthopedic surgeon treating hip and knee conditions in Brentwood and the Nashville area."/>
+<meta property="og:image" content="https://stephenmengstrom.netlify.app/images/hero.jpg"/>
+<meta property="og:url" content="https://stephenmengstrom.netlify.app/"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://stephenmengstrom.netlify.app/#person",
+      "name": "Stephen M Engstrom, MD",
+      "alternateName": [
+        "Stephen Engstrom",
+        "Steve Engstrom, MD"
+      ],
+      "jobTitle": "Orthopedic Surgeon",
+      "url": "https://stephenmengstrom.netlify.app/",
+      "image": "https://stephenmengstrom.netlify.app/images/hero.jpg",
+      "description": "Stephen M Engstrom, MD, is a board-certified orthopedic surgeon in Brentwood, Tennessee, and a former assistant professor at Vanderbilt University Medical Center.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brentwood",
+        "addressRegion": "TN",
+        "addressCountry": "US"
+      },
+      "sameAs": [
+        "https://www.wilcoarthritis.com",
+        "https://www.facebook.com/profile.php?id=61594242316049",
+        "https://www.linkedin.com/in/steve-engstrom-5351112b6",
+        "https://www.instagram.com/sengstrommd/",
+        "https://x.com/sengstrommd",
+        "https://www.stephenmengstrom.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://stephenmengstrom.netlify.app/#website",
+      "url": "https://stephenmengstrom.netlify.app/",
+      "name": "Stephen M Engstrom, MD",
+      "publisher": {
+        "@id": "https://stephenmengstrom.netlify.app/#person"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ══ STICKY NAV ══════════════════════════════════════════════════ -->
+<nav id="main-nav">
+  <a class="nav-logo" href="/">Stephen<span> Engstrom, MD</span></a>
+  <ul class="nav-links">
+    <li><a class="active" href="/">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════════ -->
+<div class="h-hero">
+  <div class="h-inner">
+    <div class="h-photo"><img src="images/hero.jpg" alt="Stephen M Engstrom, MD"/></div>
+    <div>
+      <h1 class="h-name">Stephen M Engstrom, MD</h1>
+      <p class="h-role">Hip and Knee Surgeon</p>
+      <p class="h-desc">Dr. Stephen Engstrom is a board-certified orthopedic surgeon who treats hip and knee conditions in the Nashville area. He spent eight years on the Vanderbilt faculty and now leads Wilco Arthritis Institute in Brentwood.</p>
+      <div class="h-loc">Nashville, TN and Brentwood, TN</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT TEASER ═══════════════════════════════════════════════ -->
+<div class="h-about">
+  <div class="ha-inner">
+    <div class="ha-text">
+      <p class="eyebrow">About Dr. Engstrom</p>
+      <h2 class="sec-title">A Career Centered on Two Joints</h2>
+      <p>Stephen Engstrom works on hips and knees. The Brentwood, Tennessee, orthopedic surgeon trained in three broad approaches to a worn joint: preserving it, resurfacing it and replacing it.</p>
+      <p>That training began at the University of Connecticut School of Medicine and continued through residency at Vanderbilt University Medical Center and a fellowship at Washington University in St. Louis. He then returned to Vanderbilt, where he spent eight years as an assistant professor treating patients, publishing research and <a href="eight-years-academic-orthopedics.html">teaching orthopedic residents</a>.</p>
+      <p>In 2026 Dr. Engstrom founded <a href="https://www.wilcoarthritis.com" target="_blank" rel="noopener">Wilco Arthritis Institute</a>, an independent concierge practice. He also serves as vice chair of the Advocacy Committee of the American Association of Hip and Knee Surgeons. A longer account of <a href="about.html">his surgical training and career</a> covers each of these stages.</p>
+      <a class="ha-link" href="about.html">Dr. Engstrom's background →</a>
+    </div>
+    <div><img class="ha-photo" src="images/hero-secondary.jpg" alt="Stephen M Engstrom, MD"/></div>
+  </div>
+</div>
+
+<!-- ══ SOCIAL + PRESS ACCORDION ═══════════════════════════════════ -->
+<div class="acc-section" style="background:var(--off)">
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this,'s-home')">Follow Dr. Engstrom on Social Media <span class="chevron">&#8964;</span></button>
+    <div class="acc-body" id="s-home"><div id="sml-soc-home" class="social-media-list"></div></div>
+    <button class="acc-btn" onclick="tog(this,'n-home')">Dr. Engstrom in the Press <span class="chevron">&#8964;</span></button>
+    <div class="acc-body" id="n-home"><div id="sml-news-home" class="social-media-list"></div></div>
+  </div>
+</div>
+
+<!-- ══ LATEST ARTICLES ════════════════════════════════════════════ -->
+<div class="h-press">
+  <div class="pi">
+    <p class="eyebrow">In Depth</p>
+    <h2 class="sec-title">Teaching, Terminology and Policy</h2>
+    <div class="cards">
+      <a class="card card-article" href="eight-years-academic-orthopedics.html">
+        <div class="ct-img"><img src="images/article-1.jpg" alt="What Eight Years in Academic Orthopedics Brought to Stephen Engstrom's Practice"/></div>
+        <div class="cb">
+          <div class="cb-pub">Teaching and Career</div>
+          <div class="cb-hl">What Eight Years in Academic Orthopedics Brought to Stephen Engstrom's Practice</div>
+          <div class="cb-yr">December 23, 2026</div>
+        </div>
+      </a>
+      <a class="card card-article" href="joint-preservation-resurfacing-replacement-terms.html">
+        <div class="ct-img"><img src="images/article-2.jpg" alt="Preservation, Resurfacing, Replacement: The Terms in Stephen Engstrom's Field"/></div>
+        <div class="cb">
+          <div class="cb-pub">Hip and Knee Basics</div>
+          <div class="cb-hl">Preservation, Resurfacing, Replacement: The Terms in Stephen Engstrom's Field</div>
+          <div class="cb-yr">December 23, 2026</div>
+        </div>
+      </a>
+      <a class="card card-article" href="orthopedic-advocacy-involvement.html">
+        <div class="ct-img"><img src="images/article-3.jpg" alt="Stephen Engstrom's Involvement in Orthopedic Advocacy"/></div>
+        <div class="cb">
+          <div class="cb-pub">Policy and Advocacy</div>
+          <div class="cb-hl">Stephen Engstrom's Involvement in Orthopedic Advocacy</div>
+          <div class="cb-yr">December 23, 2026</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT TEASER ═════════════════════════════════════════════ -->
+<div class="h-contact">
+  <div class="hc-inner">
+    <div>
+      <p class="eyebrow">Get in Touch</p>
+      <h2 class="sec-title">Contact</h2>
+      <form class="cf" onsubmit="return false">
+        <div><label>Your Name</label><input type="text" placeholder="Your name"/></div>
+        <div><label>Email</label><input type="email" placeholder="email@example.com"/></div>
+        <div><label>Message</label><textarea placeholder="Your message..."></textarea></div>
+        <button class="btn-sm" type="submit">Send Message</button>
+      </form>
+    </div>
+    <div class="hcp">
+      <h3 class="hc-title">Let's connect.</h3>
+      <p>Dr. Engstrom can be reached by phone at +1 (203) 927-9134 or by email at steve.engstrom@gmail.com. His practice, Wilco Arthritis Institute, is in Brentwood and serves the Nashville area.</p>
+     
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Stephen M Engstrom, MD. All rights reserved. &nbsp;|&nbsp; <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+
+<script>
+function tog(btn,id){
+  const c=document.getElementById(id),open=c.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.acc-btn').forEach(e=>e.classList.remove('open'));
+  if(!open){c.classList.add('open');btn.classList.add('open');}
+}
+</script>
+</body>
+</html>
