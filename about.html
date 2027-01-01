@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>About Stephen M Engstrom, MD | Hip and Knee Surgeon | Nashville Area</title>
 <meta name="description" content="Training, teaching, clinical focus and professional service of Stephen M Engstrom, MD, an orthopedic surgeon in Brentwood, near Nashville."/>
-<link rel="canonical" href="https://stephenmengstrom.netlify.app/about.html"/>
+<link rel="canonical" href="https://stephenmengstrom-1.netlify.app/about.html"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Source+Sans+3:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/style.css"/>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"/>
@@ -26,17 +26,15 @@
   async function loadSBLinks(){
     const{data,error}=await _sb.from('social_media').select('*').eq('client_id',_cid);
     const el=document.getElementById('sml-soc-about');
-    if(error||!data||!data.length||!el)return; // the links in the page match the schema; the database can add more
-    const key=u=>String(u).toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/\/+$/,'');
-    const have=new Set([...el.querySelectorAll('a')].map(a=>key(a.href)));
+    if(error){console.error('Error loading social media:',error);return;}
+    if(!el||!data)return;
+    el.innerHTML='';
     data.forEach(l=>{
-      if(!/^https?:\/\//i.test(l.url||''))return;
-      const url=/facebook\.com/.test(l.url)&&l.url.indexOf('61594242316049')>-1?'https://www.facebook.com/people/Wilco-Arthritis-Institute/61594242316049/':l.url;
-      if(have.has(key(url)))return; // already in the page
-      have.add(key(url));
       const a=document.createElement('a'),i=document.createElement('img');
-      a.href=url;a.target='_blank';a.rel='noopener';a.title=l.name||'';
-      i.src=icon(url);i.alt=l.name||'Profile';i.width=30;i.height=30;
+      a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';a.title=l.name;
+      i.alt=l.name;i.width=30;i.height=30;i.style.borderRadius='4px';
+      i.onerror=()=>{i.onerror=null;i.src=icon(l.url);}; // backup only if the Supabase icon link stops working
+      i.src=l.icon||icon(l.url);
       a.appendChild(i);el.appendChild(a);
     });
   }
@@ -48,10 +46,10 @@
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="About Stephen M Engstrom, MD | Hip and Knee Surgeon | Nashville Area"/>
 <meta property="og:description" content="Training, teaching, clinical focus and professional service of Stephen M Engstrom, MD, an orthopedic surgeon in Brentwood, near Nashville."/>
-<meta property="og:image" content="https://stephenmengstrom.netlify.app/images/social-share.jpg"/>
+<meta property="og:image" content="https://stephenmengstrom-1.netlify.app/images/social-share.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:url" content="https://stephenmengstrom.netlify.app/about.html"/>
+<meta property="og:url" content="https://stephenmengstrom-1.netlify.app/about.html"/>
 
 <script type="application/ld+json">
 {
@@ -59,15 +57,15 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://stephenmengstrom.netlify.app/#person",
+      "@id": "https://stephenmengstrom-1.netlify.app/#person",
       "name": "Stephen M Engstrom, MD",
       "alternateName": [
         "Stephen Engstrom",
         "Steve Engstrom, MD"
       ],
       "jobTitle": "Orthopedic Surgeon",
-      "url": "https://stephenmengstrom.netlify.app/",
-      "image": "https://stephenmengstrom.netlify.app/images/hero.jpg",
+      "url": "https://stephenmengstrom-1.netlify.app/",
+      "image": "https://stephenmengstrom-1.netlify.app/images/hero.jpg",
       "description": "Stephen M Engstrom, MD, is a board-certified orthopedic surgeon in Brentwood, Tennessee, and a former assistant professor at Vanderbilt University Medical Center.",
       "address": {
         "@type": "PostalAddress",
@@ -103,40 +101,27 @@
         "https://www.linkedin.com/in/steve-engstrom-5351112b6",
         "https://www.instagram.com/sengstrommd/",
         "https://x.com/sengstrommd",
-        "https://www.stephenmengstrom.com",
-        "https://about.me/stephenengstrom",
-        "https://dribbble.com/StephenEngstrom01",
-        "https://vimeo.com/stephenengstrom",
-        "https://soundcloud.com/stephenengstrom",
-        "https://www.tumblr.com/stephenengstrom",
-        "https://www.quora.com/profile/Stephen-Engstrom-3",
-        "https://www.reddit.com/user/StephenEngstrom/",
-        "https://www.f6s.com/stephen-engstrom",
-        "https://github.com/StephenEngstrom",
-        "https://www.producthunt.com/@stephenengstrom",
-        "https://mastodon.social/@StephenEngstrom",
-        "https://500px.com/p/stephenengstrom01",
-        "https://bandcamp.com/stephenengstrom"
+        "https://www.stephenmengstrom.com"
       ]
     },
     {
       "@type": "WebSite",
-      "@id": "https://stephenmengstrom.netlify.app/#website",
-      "url": "https://stephenmengstrom.netlify.app/",
+      "@id": "https://stephenmengstrom-1.netlify.app/#website",
+      "url": "https://stephenmengstrom-1.netlify.app/",
       "name": "Stephen M Engstrom, MD",
       "publisher": {
-        "@id": "https://stephenmengstrom.netlify.app/#person"
+        "@id": "https://stephenmengstrom-1.netlify.app/#person"
       }
     },
     {
       "@type": "AboutPage",
-      "url": "https://stephenmengstrom.netlify.app/about.html",
+      "url": "https://stephenmengstrom-1.netlify.app/about.html",
       "name": "About Stephen M Engstrom, MD",
       "isPartOf": {
-        "@id": "https://stephenmengstrom.netlify.app/#website"
+        "@id": "https://stephenmengstrom-1.netlify.app/#website"
       },
       "mainEntity": {
-        "@id": "https://stephenmengstrom.netlify.app/#person"
+        "@id": "https://stephenmengstrom-1.netlify.app/#person"
       }
     }
   ]
@@ -234,7 +219,7 @@
 <div class="acc-section" style="background:var(--off)">
   <div class="acc-wrap">
     <button class="acc-btn" onclick="tog(this,'s-about')">Follow Dr. Engstrom on Social Media <span class="chevron">&#8964;</span></button>
-    <div class="acc-body" id="s-about"><div id="sml-soc-about" class="social-media-list"><a href="https://www.instagram.com/sengstrommd/" target="_blank" rel="noopener" title="Instagram"><img src="images/icons/instagram.svg" alt="Instagram" width="30" height="30"/></a><a href="https://www.wilcoarthritis.com" target="_blank" rel="noopener" title="Wilco Arthritis Institute website"><img src="images/icons/practice.svg" alt="Wilco Arthritis Institute website" width="30" height="30"/></a><a href="https://www.linkedin.com/in/steve-engstrom-5351112b6" target="_blank" rel="noopener" title="LinkedIn"><img src="images/icons/linkedin.svg" alt="LinkedIn" width="30" height="30"/></a><a href="https://x.com/sengstrommd" target="_blank" rel="noopener" title="X (Twitter)"><img src="images/icons/x.svg" alt="X (Twitter)" width="30" height="30"/></a><a href="https://www.facebook.com/people/Wilco-Arthritis-Institute/61594242316049/" target="_blank" rel="noopener" title="Wilco Arthritis Institute on Facebook"><img src="images/icons/facebook.svg" alt="Wilco Arthritis Institute on Facebook" width="30" height="30"/></a><a href="https://www.stephenmengstrom.com" target="_blank" rel="noopener" title="Personal website"><img src="images/icons/website.svg" alt="Personal website" width="30" height="30"/></a><a href="https://about.me/stephenengstrom" target="_blank" rel="noopener" title="about.me"><img src="images/icons/aboutme.svg" alt="about.me" width="30" height="30"/></a><a href="https://dribbble.com/StephenEngstrom01" target="_blank" rel="noopener" title="Dribbble"><img src="images/icons/dribbble.svg" alt="Dribbble" width="30" height="30"/></a><a href="https://vimeo.com/stephenengstrom" target="_blank" rel="noopener" title="Vimeo"><img src="images/icons/vimeo.svg" alt="Vimeo" width="30" height="30"/></a><a href="https://soundcloud.com/stephenengstrom" target="_blank" rel="noopener" title="SoundCloud"><img src="images/icons/soundcloud.svg" alt="SoundCloud" width="30" height="30"/></a><a href="https://www.tumblr.com/stephenengstrom" target="_blank" rel="noopener" title="Tumblr"><img src="images/icons/tumblr.svg" alt="Tumblr" width="30" height="30"/></a><a href="https://www.quora.com/profile/Stephen-Engstrom-3" target="_blank" rel="noopener" title="Quora"><img src="images/icons/quora.svg" alt="Quora" width="30" height="30"/></a><a href="https://www.reddit.com/user/StephenEngstrom/" target="_blank" rel="noopener" title="Reddit"><img src="images/icons/reddit.svg" alt="Reddit" width="30" height="30"/></a><a href="https://www.f6s.com/stephen-engstrom" target="_blank" rel="noopener" title="F6S"><img src="images/icons/website.svg" alt="F6S" width="30" height="30"/></a><a href="https://github.com/StephenEngstrom" target="_blank" rel="noopener" title="GitHub"><img src="images/icons/github.svg" alt="GitHub" width="30" height="30"/></a><a href="https://www.producthunt.com/@stephenengstrom" target="_blank" rel="noopener" title="Product Hunt"><img src="images/icons/producthunt.svg" alt="Product Hunt" width="30" height="30"/></a><a href="https://mastodon.social/@StephenEngstrom" target="_blank" rel="noopener" title="Mastodon"><img src="images/icons/mastodon.svg" alt="Mastodon" width="30" height="30"/></a><a href="https://500px.com/p/stephenengstrom01" target="_blank" rel="noopener" title="500px"><img src="images/icons/500px.svg" alt="500px" width="30" height="30"/></a><a href="https://bandcamp.com/stephenengstrom" target="_blank" rel="noopener" title="Bandcamp"><img src="images/icons/bandcamp.svg" alt="Bandcamp" width="30" height="30"/></a></div></div>
+    <div class="acc-body" id="s-about"><div id="sml-soc-about" class="social-media-list"></div></div>
     <button class="acc-btn" onclick="tog(this,'n-about')">Dr. Engstrom in the Press <span class="chevron">&#8964;</span></button>
     <div class="acc-body" id="n-about"><div id="sml-news-about" class="press-list"><a class="press-link" href="https://www.healio.com/news/orthopedics/20261207/as-medicare-cuts-increase-orthopedists-explore-opting-out" target="_blank" rel="noopener"><strong>Healio</strong> <span>As Medicare cuts increase, orthopedists explore opting out</span> <em>Article, December 7, 2026</em></a><a class="press-link" href="https://www.aahks.org/advocacy-and-why-it-matters/" target="_blank" rel="noopener"><strong>AAHKS, The Journal of Arthroplasty’s: The Cut</strong> <span>Advocacy: What it Means, Why it Matters and How to get Involved</span> <em>Podcast, April 27, 2026</em></a></div></div>
   </div>
