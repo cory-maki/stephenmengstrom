@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stephenmengstrom.netlify.app/sitemap.xml
+Sitemap: https://stephenmengstrom-1.netlify.app/sitemap.xml
