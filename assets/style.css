@@ -192,5 +192,28 @@ a.ci-val:hover{color:#fff}
 .art-figure .art-hero-image{margin-bottom:.55rem}
 .art-figure figcaption{font-size:.8rem;line-height:1.5;color:var(--tm);font-style:italic}
 /* CONTACT DETAILS */
+.art-hero-image{height:auto;max-height:none;object-fit:contain}
+.ha-photo{aspect-ratio:auto;height:auto;object-fit:contain}
+.card-article .ct-img{background:#eef1f5;height:auto;aspect-ratio:100/98}
+.card-article .ct-img img{object-fit:cover;object-position:center 15%}
+.card-article:hover .ct-img img{transform:none}
 .ci a.ci-val{overflow-wrap:anywhere}
+.hcp p a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.nav-logo{white-space:nowrap}
+@media(max-width:480px){nav{padding:0 1rem}.nav-logo{font-size:.95rem}.nav-links{gap:.9rem}.nav-links a{font-size:.8rem}}
+.ci-fb{width:18px;height:18px;flex:none;margin-right:.4rem}
 .ci .cisoc{color:rgba(255,255,255,.85)}
+
+/* PRESS LIST, FORMS */
+.press-list{display:flex;flex-direction:column;gap:1rem}
+.press-link{display:block;text-decoration:none;color:var(--td);line-height:1.5;font-size:.92rem}
+.press-link strong{display:block;font-size:.78rem;color:var(--tm)}
+.press-link span{display:block;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.press-link em{display:block;font-size:.8rem;color:var(--tm);font-style:normal}
+.form-note{font-size:.8rem;line-height:1.5;color:var(--tm)}
+.form-status{font-size:.86rem;line-height:1.5;color:var(--tm)}
+.form-status:empty{display:none}
+.form-status.ok{color:#1b6e3c;font-weight:600}
+.form-status.bad{color:#a32020}
+.form-status a{color:inherit}
+form button:disabled{opacity:.6;cursor:default}
